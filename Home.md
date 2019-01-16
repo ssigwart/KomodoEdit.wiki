@@ -44,3 +44,9 @@ python build.py all
  0:11.44 #include "confdefs.h"
  0:11.44 #include <linux/ethtool.h>
 ```
+
+# Rebasing
+```bash
+git fetch upstream
+git merge upstream/master
+```
