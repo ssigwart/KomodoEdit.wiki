@@ -25,39 +25,38 @@ rsync -urlcv src/udl/skel/PHP/pylib/ /Applications/Komodo\ Edit\ 11.app/Contents
 ## Setup
 ```bash
 brew install autoconf@2.13
+brew install yasm
 open /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg
 ```
-Download Xcode 4.6.3 from https://developer.apple.com/download/more/.
+Download Xcode 6.4 from https://developer.apple.com/download/more/.
 Open, but don't install.
 ```bash
-(cd /Volumes/Xcode/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs; tar cf - MacOSX10.7.sdk | gzip -c > ~/Xcode107SDK.tar.gz)
-sudo mv ~/Xcode107SDK.tar.gz /Library/Developer/CommandLineTools/SDKs/
-cd /Library/Developer/CommandLineTools/SDKs/
-sudo tar xzf Xcode107SDK.tar.gz
-sudo rm Xcode107SDK.tar.gz
-sudo chown -R root:wheel MacOSX10.7.sdk
+(cd /Volumes/Xcode/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs; tar cf - MacOSX10.9.sdk | gzip -c > ~/Downloads/Xcode109SDK.tar.gz)
 ```
+Unzip Xcode109SDK.tar.gz somewhere.
 
 ## Initial Build
 ```bash
 cd mozilla
 # Change 11.1 to correct version number
-python build.py configure -k 11.1 --options=disable-webrtc --options='with-macos-sdk=/Library/Developer/CommandLineTools/SDKs/MacOSX10.11.sdk'
+python build.py configure -k 11.1 --options=disable-webrtc --options='with-macos-sdk=/path/to/MacOSX10.11.sdk'
 python build.py all
 ```
-### Failed
+
+## Komodo Build
+```bash
+export PATH=`pwd`/util/black:$PATH   # Komodo's "bk" build tool
+git submodule update --init
+git submodule update --remote
+bk configure -V 11.1.2-devel
+bk build
 ```
- 0:11.43 configure:19790: /usr/bin/clang -arch x86_64 -c  -std=gnu99 -fno-strict-aliasing -ffunction-sections -fdata-sections -fno-math-errno -pthread -DNO_X11 -Qunused-arguments  conftest.c 1>&5
- 0:11.43 configure:19784:10: fatal error: 'linux/ethtool.h' file not found
- 0:11.44 #include <linux/ethtool.h>
- 0:11.44          ^~~~~~~~~~~~~~~~~
- 0:11.44 1 error generated.
- 0:11.44 configure: failed program was:
- 0:11.44 #line 19783 "configure"
- 0:11.44 #include "confdefs.h"
- 0:11.44 #include <linux/ethtool.h>
+### Running Komodo
 ```
-### Resetting after Failure
+bk run
+```
+
+### Resetting After Failure
 ```
 cd mozilla/build/moz3500-ko11.1/mozilla
 hg update --clean
