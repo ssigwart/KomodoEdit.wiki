@@ -25,11 +25,24 @@ rsync -urlcv src/udl/skel/PHP/pylib/ /Applications/Komodo\ Edit\ 11.app/Contents
 ## Setup
 ```bash
 brew install autoconf@2.13
+open /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg
 ```
+Download Xcode 4.6.3 from https://developer.apple.com/download/more/.
+Open, but don't install.
+```bash
+(cd /Volumes/Xcode/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs; tar cf - MacOSX10.7.sdk | gzip -c > ~/Xcode107SDK.tar.gz)
+sudo mv ~/Xcode107SDK.tar.gz /Library/Developer/CommandLineTools/SDKs/
+cd /Library/Developer/CommandLineTools/SDKs/
+sudo tar xzf Xcode107SDK.tar.gz
+sudo rm Xcode107SDK.tar.gz
+sudo chown -R root:wheel MacOSX10.7.sdk
+```
+
 ## Initial Build
 ```bash
 cd mozilla
-python build.py configure -k 11.1 # Change to correct version number
+# Change 11.1 to correct version number
+python build.py configure -k 11.1 --options=disable-webrtc --options='with-macos-sdk=/Library/Developer/CommandLineTools/SDKs/MacOSX10.11.sdk'
 python build.py all
 ```
 ### Failed
@@ -43,6 +56,11 @@ python build.py all
  0:11.44 #line 19783 "configure"
  0:11.44 #include "confdefs.h"
  0:11.44 #include <linux/ethtool.h>
+```
+### Resetting after Failure
+```
+cd mozilla/build/moz3500-ko11.1/mozilla
+hg update --clean
 ```
 
 # Rebasing
