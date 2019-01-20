@@ -25,7 +25,12 @@ rsync -urlcv src/udl/skel/PHP/pylib/ /Applications/Komodo\ Edit\ 11.app/Contents
 ## Setup
 ```bash
 brew install autoconf@2.13
-brew install yasm
+brew install yasm ccache
+
+# Update MinimumSDKVersion
+defaults read /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Info.plist
+defaults write /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Info.plist MinimumSDKVersion -string "10.9"
+
 open /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg
 ```
 Download Xcode 6.4 from https://developer.apple.com/download/more/.
@@ -37,29 +42,33 @@ Unzip Xcode109SDK.tar.gz somewhere.
 
 ## Initial Build
 ```bash
+sudo rsync -urlt ~/Downloads/MacOSX10.9.sdk/ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk/
+# Download Xcode 5.1 and then run the following from appropriate directory.
+sudo rsync -urlt MacOSX10.8.sdk/ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/
 cd mozilla
-# Change 11.1 to correct version number
-python build.py configure -k 11.1 --options=disable-webrtc --options='with-macos-sdk=/path/to/MacOSX10.11.sdk'
+export MACOSX_DEPLOYMENT_TARGET="10.9"
+# Change 11.10 to correct version number (.10 is used for development builds)
+python build.py configure -k 11.10 --options=disable-webrtc --options='/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk'
 python build.py all
 ```
 
 ## Komodo Build
 ```bash
+export MACOSX_DEPLOYMENT_TARGET="10.9"
 export PATH=`pwd`/util/black:$PATH   # Komodo's "bk" build tool
 git submodule update --init
 git submodule update --remote
-bk configure -V 11.1.2-devel
+bk configure -V 11.10.1-devel
 bk build
 ```
-### Running Komodo
+### Manual Fixes
+- Make sure `mozilla/prebuilt/python2.7/macosx/Python.framework/Versions/2.7/lib/python2.7/config/Makefile` has `-isysroot` set to `MacOSX10.9.sdk`.
+- Change `watchdog_fsevents.c` from `#include <Python/Python.h>` to `#include <Python.h>`
+- Make sure `contrib/Conscript` has `-mmacosx-version-min=10.9`
+
+## Running Komodo
 ```
 bk run
-```
-
-### Resetting After Failure
-```
-cd mozilla/build/moz3500-ko11.1/mozilla
-hg update --clean
 ```
 
 # Rebasing
