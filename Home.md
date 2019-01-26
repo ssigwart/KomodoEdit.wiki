@@ -48,7 +48,7 @@ sudo rsync -urlt MacOSX10.8.sdk/ /Applications/Xcode.app/Contents/Developer/Plat
 cd mozilla
 export MACOSX_DEPLOYMENT_TARGET="10.9"
 # Change 11.10 to correct version number (.10 is used for development builds)
-python build.py configure -k 11.10 --options=disable-webrtc --options='/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk'
+python build.py configure -k 11.10 --options=disable-webrtc --options='with-macos-sdk=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk'
 python build.py all
 ```
 
@@ -68,7 +68,11 @@ bk build
 
 ## Running Komodo
 ```
+export PATH=`pwd`/util/black:$PATH   # Komodo's "bk" build tool
 bk run
+
+# Quick rebuild and run
+bk build quick && bk run
 ```
 
 # Rebasing
