@@ -52,6 +52,16 @@ python build.py configure -k 11.10 --options=disable-webrtc --options='with-maco
 python build.py all
 ```
 
+### Handling Errors
+- `build.py` might fail in `target_mozilla` at https://github.com/ssigwart/KomodoEdit/blob/2a5e363428b1777ba2cc45c08e708bd2534c6d5a/mozilla/build.py#L2375-L2377 with an error like below:
+  ```
+    File "/path/to/mozilla/build/moz3500-ko11.10/mozilla/testing/mozbase/mozsystemmonitor/mozsystemmonitor/resourcemonitor.py", line 249, in stop
+    swap_mem = self._pipe.recv()
+  ```
+  If so, the process completed, but https://bugzilla.mozilla.org/show_bug.cgi?id=1384062 is an issue.  Just comment out the `_run_in_dir` line and rerun `python build.py mozilla`.  Then call other remaining build targets.
+- If the build fails, find the part if failed at in `target_all` of `build.py` and run the individual build steps for the failed steps and those after it.
+
+
 ## Komodo Build
 ```bash
 export MACOSX_DEPLOYMENT_TARGET="10.9"
