@@ -73,6 +73,7 @@ bk build
 ```
 ### Manual Fixes
 - Make sure `mozilla/prebuilt/python2.7/macosx/Python.framework/Versions/2.7/lib/python2.7/config/Makefile` has `-isysroot` set to `MacOSX10.9.sdk`.
+  - Might need to run `bk reconfigure -V 11.10.1-devel` after
 - Change `watchdog_fsevents.c` from `#include <Python/Python.h>` to `#include <Python.h>`
 - Make sure `contrib/Conscript` has `-mmacosx-version-min=10.9`
 
