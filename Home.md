@@ -48,7 +48,7 @@ sudo rsync -urlt MacOSX10.8.sdk/ /Applications/Xcode.app/Contents/Developer/Plat
 cd mozilla
 export MACOSX_DEPLOYMENT_TARGET="10.9"
 # Change 11.10 to correct version number (.10 is used for development builds)
-python build.py configure -k 11.10 --options=disable-webrtc --options='with-macos-sdk=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk'
+python build.py configure -k 11.10 --with-crashreport-symbols --options=disable-webrtc --options='with-macos-sdk=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk'
 python build.py all
 ```
 
@@ -68,8 +68,10 @@ export MACOSX_DEPLOYMENT_TARGET="10.9"
 export PATH=`pwd`/util/black:$PATH   # Komodo's "bk" build tool
 git submodule update --init
 git submodule update --remote
-bk configure -V 11.10.1-devel
+bk configure -V 11.10.1-devel --with-crashreport-symbols
 bk build
+# Optional: Build crash symbols
+bk build crashreportsymbols
 ```
 ### Manual Fixes
 - Make sure `mozilla/prebuilt/python2.7/macosx/Python.framework/Versions/2.7/lib/python2.7/config/Makefile` has `-isysroot` set to `MacOSX10.9.sdk`.
@@ -84,6 +86,14 @@ bk run
 
 # Quick rebuild and run
 bk build quick && bk run
+```
+
+## Crash debugging
+- See https://github.com/Komodo/KomodoEdit/wiki/150:-Crash-Reports (has typos)
+- Build breakpad (https://chromium.googlesource.com/breakpad/breakpad)
+- To debug which crash reporter is open:
+```bash
+./src/processor/minidump_stackwalk ~/Library/Application\ Support/Komodo\ Edit/Crash\ Reports/pending/XXXXXXX.dmp ~/Documents/Programming/KomodoEdit/mozilla/build/moz3500-ko11.10/mozilla/ko-rel/dist/crashreporter-symbols/
 ```
 
 # Rebasing
