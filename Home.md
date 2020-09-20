@@ -19,6 +19,14 @@ cmd = [koDirSvc.pythonExe, "-O",
 rsync -urlcv --exclude pythoncile2.py --exclude '*.cix' src/codeintel/lib/codeintel2/ /Applications/Komodo\ Edit\ 11.app/Contents/Resources/python/komodo/codeintel2/
 # PHP
 rsync -urlcv src/udl/skel/PHP/pylib/ /Applications/Komodo\ Edit\ 11.app/Contents/Resources/distribution/bundles/php_language@ActiveState.com/pylib/
+
+# Common Files I Work On
+cp src/codeintel/lib/codeintel2/tree_php.py /Applications/Komodo\ Edit\ 11.app/Contents/Resources/python/komodo/codeintel2/tree_php.py
+cp src/udl/skel/PHP/pylib/lang_php.py /Applications/Komodo\ Edit\ 11.app/Contents/Resources/distribution/bundles/php_language@ActiveState.com/pylib/lang_php.py
+cp src/codeintel/lib/codeintel2/stdlibs/php-7.0.cix /Applications/Komodo\ Edit\ 11.app/Contents/Resources/python/komodo/codeintel2/stdlibs/php-7.0.cix
+cp src/codeintel/lib/codeintel2/database/langlib.py /Applications/Komodo\ Edit\ 11.app/Contents/Resources/python/komodo/codeintel2/database/langlib.py
+cp src/udl/skel/Smarty/pylib/lang_smarty.py /Applications/Komodo\ Edit\ 11.app/Contents/Resources/distribution/bundles/smarty_language@ActiveState.com/pylib/lang_smarty.py
+
 ```
 
 # Building
@@ -83,9 +91,15 @@ bk build crashreportsymbols
 ```
 export PATH=`pwd`/util/black:$PATH   # Komodo's "bk" build tool
 bk run
-
+˜
 # Quick rebuild and run
 bk build quick && bk run
+```
+
+## Quick Rebuild with PHP Code Intel
+- `bk build quick` doesn't copy some PHP files
+```bash
+cp src/udl/skel/PHP/pylib/lang_php.py mozilla/build/moz3500-ko11.10/mozilla/ko-rel/dist/Komodo.app/Contents/MacOS/distribution/bundles/php_language@ActiveState.com/pylib/lang_php.py && bk run
 ```
 
 ## Crash debugging
@@ -94,6 +108,12 @@ bk build quick && bk run
 - To debug which crash reporter is open:
 ```bash
 ./src/processor/minidump_stackwalk ~/Library/Application\ Support/Komodo\ Edit/Crash\ Reports/pending/XXXXXXX.dmp ~/Documents/Programming/KomodoEdit/mozilla/build/moz3500-ko11.10/mozilla/ko-rel/dist/crashreporter-symbols/
+```
+
+## Logs
+```bash
+cd ~/Library/ApplicationSupport/KomodoEdit/11.10 # Change version as needed
+tail -f pystderr.log
 ```
 
 # Rebasing
