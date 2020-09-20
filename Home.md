@@ -18,14 +18,14 @@ cmd = [koDirSvc.pythonExe, "-O",
 # Most Files
 rsync -urlcv --exclude pythoncile2.py --exclude '*.cix' src/codeintel/lib/codeintel2/ /Applications/Komodo\ Edit\ 11.app/Contents/Resources/python/komodo/codeintel2/
 # PHP
-rsync -urlcv src/udl/skel/PHP/pylib/ /Applications/Komodo\ Edit\ 11.app/Contents/Resources/distribution/bundles/php_language@ActiveState.com/pylib/
+rsync -urlcv src/udl/skel/PHP/pylib/ /Applications/Komodo\ Edit\ 11.app/Contents/Resources/distribution/bundles/php_language\@ActiveState.com/pylib/
 
 # Common Files I Work On
 cp src/codeintel/lib/codeintel2/tree_php.py /Applications/Komodo\ Edit\ 11.app/Contents/Resources/python/komodo/codeintel2/tree_php.py
-cp src/udl/skel/PHP/pylib/lang_php.py /Applications/Komodo\ Edit\ 11.app/Contents/Resources/distribution/bundles/php_language@ActiveState.com/pylib/lang_php.py
+cp src/udl/skel/PHP/pylib/lang_php.py /Applications/Komodo\ Edit\ 11.app/Contents/Resources/distribution/bundles/php_language\@ActiveState.com/pylib/lang_php.py
 cp src/codeintel/lib/codeintel2/stdlibs/php-7.0.cix /Applications/Komodo\ Edit\ 11.app/Contents/Resources/python/komodo/codeintel2/stdlibs/php-7.0.cix
 cp src/codeintel/lib/codeintel2/database/langlib.py /Applications/Komodo\ Edit\ 11.app/Contents/Resources/python/komodo/codeintel2/database/langlib.py
-cp src/udl/skel/Smarty/pylib/lang_smarty.py /Applications/Komodo\ Edit\ 11.app/Contents/Resources/distribution/bundles/smarty_language@ActiveState.com/pylib/lang_smarty.py
+cp src/udl/skel/Smarty/pylib/lang_smarty.py /Applications/Komodo\ Edit\ 11.app/Contents/Resources/distribution/bundles/smarty_language\@ActiveState.com/pylib/lang_smarty.py
 
 ```
 
@@ -99,7 +99,7 @@ bk build quick && bk run
 ## Quick Rebuild with PHP Code Intel
 - `bk build quick` doesn't copy some PHP files
 ```bash
-cp src/udl/skel/PHP/pylib/lang_php.py mozilla/build/moz3500-ko11.10/mozilla/ko-rel/dist/Komodo.app/Contents/MacOS/distribution/bundles/php_language@ActiveState.com/pylib/lang_php.py && bk run
+cp src/udl/skel/PHP/pylib/lang_php.py mozilla/build/moz3500-ko11.10/mozilla/ko-rel/dist/Komodo.app/Contents/MacOS/distribution/bundles/php_language\@ActiveState.com/pylib/lang_php.py && bk run
 ```
 
 ## Crash debugging
