@@ -27,6 +27,15 @@ cp src/codeintel/lib/codeintel2/stdlibs/php-7.0.cix /Applications/Komodo\ Edit\ 
 cp src/codeintel/lib/codeintel2/database/langlib.py /Applications/Komodo\ Edit\ 12.app/Contents/Resources/python/komodo/codeintel2/database/langlib.py
 cp src/udl/skel/Smarty/pylib/lang_smarty.py /Applications/Komodo\ Edit\ 12.app/Contents/Resources/distribution/bundles/smarty_language\@ActiveState.com/pylib/lang_smarty.py
 
+# src/chrome/komodo files
+# These get compressed into /Applications/Komodo\ Edit\ 12.app/Contents/Resources/chrome/komodo.jar
+mkdir ~/Downloads/tmpjar
+cp /Applications/Komodo\ Edit\ 12.app/Contents/Resources/chrome/komodo.jar ~/Downloads/tmpjar/
+cd ~/Downloads/tmpjar
+jar -x -f komodo.jar
+rm -f komodo.jar
+# Edit files
+rm /Applications/Komodo\ Edit\ 12.app/Contents/Resources/chrome/komodo.jar && jar -f /Applications/Komodo\ Edit\ 12.app/Contents/Resources/chrome/komodo.jar -c .
 ```
 
 # Building
