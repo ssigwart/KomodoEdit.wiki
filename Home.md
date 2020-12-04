@@ -39,6 +39,22 @@ rm /Applications/Komodo\ Edit\ 12.app/Contents/Resources/chrome/komodo.jar && ja
 ```
 
 # Building
+## Catalina/XCode 12 Work In Progress
+1.  Use 10.12 SDK because it supports `CLOCK_MONOTONIC`
+2.  Find the other `-Wno` blocks in `build/moz3500-ko12.10/mozilla/configure.in` and add these lines.
+```
+_WARNINGS_CFLAGS="${_WARNINGS_CFLAGS} -Wno-tautological-unsigned-enum-zero-compare"
+_WARNINGS_CXXFLAGS="${_WARNINGS_CXXFLAGS} -Wno-tautological-unsigned-enum-zero-compare"
+```
+3. To solve `nspr-config` not found for `python build.py pyxpcom`
+```bash
+cp ./build/moz3500-ko12.10/mozilla/ko-rel/nsprpub/config/nspr-config ./build/moz3500-ko12.10/mozilla/ko-rel/dist/sdk/bin/
+```
+4. Not sure how to solve this:
+```bash
+make[3]: *** No rule to make target `/Users/ssigwart/Documents/KomodoEdit/mozilla/build/moz3500-ko12.10/mozilla/ko-rel/dist/lib/libxpcomglue_s.a', needed by `libpyxpcom.dylib'.  Stop.
+```
+
 ## Setup
 ```bash
 export HOMEBREW_NO_AUTO_UPDATE=1
