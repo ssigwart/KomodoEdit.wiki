@@ -53,9 +53,8 @@ sudo chmod 644 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platf
 Download Xcode 6.4 from https://developer.apple.com/download/more/.
 Open, but don't install.
 ```bash
-(cd /Volumes/Xcode/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs; tar cf - MacOSX10.9.sdk | gzip -c > ~/Downloads/Xcode109SDK.tar.gz)
+sudo rsync -urlt /Volumes/Xcode/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk/ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk/
 ```
-Uncompress Xcode109SDK.tar.gz to `~/Downloads/Xcode109SDK`
 
 ## Initial Build
 ```bash
