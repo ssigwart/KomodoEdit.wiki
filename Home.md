@@ -1,6 +1,6 @@
 # Debugging
 ## Logging
-- You can enable CodeIntel logging in `/Applications/Komodo Edit 11.app/Contents/Resources/components/koCodeIntel.py`:
+- You can enable CodeIntel logging in `/Applications/Komodo Edit 12.app/Contents/Resources/components/koCodeIntel.py`:
 ```Python
 cmd = [koDirSvc.pythonExe, "-O",
   join(koDirSvc.supportDir, "codeintel", "oop-driver.py"),
@@ -16,7 +16,7 @@ cmd = [koDirSvc.pythonExe, "-O",
 # Copying CodeIntel Files to Real App
 ```bash
 # Most Files
-rsync -urlcv --exclude pythoncile2.py --exclude '*.cix' src/codeintel/lib/codeintel2/ /Applications/Komodo\ Edit\ 11.app/Contents/Resources/python/komodo/codeintel2/
+rsync -urlcv --exclude pythoncile2.py --exclude '*.cix' src/codeintel/lib/codeintel2/ /Applications/Komodo\ Edit\ 12.app/Contents/Resources/python/komodo/codeintel2/
 # PHP
 rsync -urlcv src/udl/skel/PHP/pylib/ /Applications/Komodo\ Edit\ 12.app/Contents/Resources/distribution/bundles/php_language\@ActiveState.com/pylib/
 
@@ -41,38 +41,36 @@ rm /Applications/Komodo\ Edit\ 12.app/Contents/Resources/chrome/komodo.jar && ja
 # Building
 ## Setup
 ```bash
+export HOMEBREW_NO_AUTO_UPDATE=1
 brew install autoconf@2.13
-brew install yasm ccache
+brew install yasm ccache mercurial subversion
 
 # Update MinimumSDKVersion
 defaults read /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Info.plist
-defaults write /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Info.plist MinimumSDKVersion -string "10.9"
-
-open /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg
+sudo defaults write /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Info.plist MinimumSDKVersion -string "10.9"
+sudo chmod 644 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Info.plist
 ```
 Download Xcode 6.4 from https://developer.apple.com/download/more/.
 Open, but don't install.
 ```bash
 (cd /Volumes/Xcode/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs; tar cf - MacOSX10.9.sdk | gzip -c > ~/Downloads/Xcode109SDK.tar.gz)
 ```
-Unzip Xcode109SDK.tar.gz somewhere.
+Uncompress Xcode109SDK.tar.gz to `~/Downloads/Xcode109SDK`
 
 ## Initial Build
 ```bash
 sudo rsync -urlt ~/Downloads/MacOSX10.9.sdk/ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk/
-# Download Xcode 5.1 and then run the following from appropriate directory.
-sudo rsync -urlt MacOSX10.8.sdk/ /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk/
 cd mozilla
 export MACOSX_DEPLOYMENT_TARGET="10.9"
-# Change 11.10 to correct version number (.10 is used for development builds)
-python build.py configure -k 11.10 --with-crashreport-symbols --options=disable-webrtc --options='with-macos-sdk=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk'
+# Change 12.10 to correct version number (.10 is used for development builds)
+python build.py configure -k 12.10 --with-crashreport-symbols --options=disable-webrtc --options='with-macos-sdk=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk'
 python build.py all
 ```
 
 ### Handling Errors
 - `build.py` might fail in `target_mozilla` at https://github.com/ssigwart/KomodoEdit/blob/2a5e363428b1777ba2cc45c08e708bd2534c6d5a/mozilla/build.py#L2375-L2377 with an error like below:
   ```
-    File "/path/to/mozilla/build/moz3500-ko11.10/mozilla/testing/mozbase/mozsystemmonitor/mozsystemmonitor/resourcemonitor.py", line 249, in stop
+    File "/path/to/mozilla/build/moz3500-ko12.10/mozilla/testing/mozbase/mozsystemmonitor/mozsystemmonitor/resourcemonitor.py", line 249, in stop
     swap_mem = self._pipe.recv()
   ```
   If so, the process completed, but https://bugzilla.mozilla.org/show_bug.cgi?id=1384062 is an issue.  Just comment out the `_run_in_dir` line and rerun `python build.py mozilla`.  Then call other remaining build targets.
@@ -85,14 +83,14 @@ export MACOSX_DEPLOYMENT_TARGET="10.9"
 export PATH=`pwd`/util/black:$PATH   # Komodo's "bk" build tool
 git submodule update --init
 git submodule update --remote
-bk configure -V 11.10.1-devel --with-crashreport-symbols
+bk configure -V 12.10.1-devel --with-crashreport-symbols
 bk build
 # Optional: Build crash symbols
 bk build crashreportsymbols
 ```
 ### Manual Fixes
 - Make sure `mozilla/prebuilt/python2.7/macosx/Python.framework/Versions/2.7/lib/python2.7/config/Makefile` has `-isysroot` set to `MacOSX10.9.sdk`.
-  - Might need to run `bk reconfigure -V 11.10.1-devel` after
+  - Might need to run `bk reconfigure -V 12.10.1-devel` after
 - Change `watchdog_fsevents.c` from `#include <Python/Python.h>` to `#include <Python.h>`
 - Make sure `contrib/Conscript` has `-mmacosx-version-min=10.9`
 
@@ -108,7 +106,7 @@ bk build quick && bk run
 ## Quick Rebuild with PHP Code Intel
 - `bk build quick` doesn't copy some PHP files
 ```bash
-cp src/udl/skel/PHP/pylib/lang_php.py mozilla/build/moz3500-ko11.10/mozilla/ko-rel/dist/Komodo.app/Contents/MacOS/distribution/bundles/php_language\@ActiveState.com/pylib/lang_php.py && bk run
+cp src/udl/skel/PHP/pylib/lang_php.py mozilla/build/moz3500-ko12.10/mozilla/ko-rel/dist/Komodo.app/Contents/MacOS/distribution/bundles/php_language\@ActiveState.com/pylib/lang_php.py && bk run
 ```
 
 ## Crash debugging
@@ -116,12 +114,12 @@ cp src/udl/skel/PHP/pylib/lang_php.py mozilla/build/moz3500-ko11.10/mozilla/ko-r
 - Build breakpad (https://chromium.googlesource.com/breakpad/breakpad)
 - To debug which crash reporter is open:
 ```bash
-./src/processor/minidump_stackwalk ~/Library/Application\ Support/Komodo\ Edit/Crash\ Reports/pending/XXXXXXX.dmp ~/Documents/Programming/KomodoEdit/mozilla/build/moz3500-ko11.10/mozilla/ko-rel/dist/crashreporter-symbols/
+./src/processor/minidump_stackwalk ~/Library/Application\ Support/Komodo\ Edit/Crash\ Reports/pending/XXXXXXX.dmp ~/Documents/Programming/KomodoEdit/mozilla/build/moz3500-ko12.10/mozilla/ko-rel/dist/crashreporter-symbols/
 ```
 
 ## Logs
 ```bash
-cd ~/Library/ApplicationSupport/KomodoEdit/11.10 # Change version as needed
+cd ~/Library/ApplicationSupport/KomodoEdit/12.10 # Change version as needed
 tail -f pystderr.log
 ```
 
